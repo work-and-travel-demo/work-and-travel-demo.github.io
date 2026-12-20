@@ -408,7 +408,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .reg-track{margin-top:6px;display:inline-flex;gap:6px;flex-wrap:wrap}
 /* ---------- job tray ---------- */
 #job{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(880px,calc(100vw - 20px));display:none;pointer-events:auto;overflow:hidden}
-#job.on{display:block;animation:tin .25s}
+#job.on{display:block;animation:jobEnter .15s ease-out}
+@keyframes jobEnter{from{opacity:.75;translate:0 5px}}
+#ui:has(#job.on :is(.focus-game,#orbWorkUI,#olHud,#orCnt)) :is(#hud,#hudR,#loc,#compass,#mmap,#bItem,#bBag,#bHome,#bPhone,#emo,#prompt){visibility:hidden!important;pointer-events:none!important}
+#ui:has(#job.on :is(#olHud,#orCnt)) #toasts{top:auto;bottom:20px}
+#ui:has(#job.on .focus-game) #toasts{top:12px}
+#job.on #kCv{max-width:min(100%,78vh);margin-inline:auto}
+@media(min-width:1024px){#job.on:has(#orbWorkUI){left:20px!important;transform:none!important;width:min(50vw,600px)!important}}
+#job.on #mPow{transition:none!important}
+#job.on .focus-game button{touch-action:none}
+#job.on #mTen[hidden]{display:none!important}
 #job.ride{width:min(620px,calc(100vw - 20px))}
 #job.ride .jhead{padding:6px 12px}
 #job.ride .jbody{padding:6px 12px 8px!important}
@@ -1268,7 +1277,7 @@ button.cc-tile{cursor:pointer}
       jobs.push(loadJsonTag('i18n-' + lang));
     }
     await Promise.all(jobs);
-    await import('./assets/app.c4d91c2341.js');
+    await import('./assets/app.c8aa1b5afc.js');
   } catch (err) {
     console.error('[WebDemo boot error]', err);
     var sm = document.querySelector('#boot small');
