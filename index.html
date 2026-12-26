@@ -31,7 +31,7 @@ canvas#c{position:fixed;inset:0;display:block;width:100vw;height:100vh;outline:n
 #ui .pe{pointer-events:auto}
 button{font-family:inherit;cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;pointer-events:none}.ico path{vector-effect:none} #job .ico,.ops .ico,.pa-c .ico{vertical-align:-.18em} .toast .ico{align-self:center}
 .glyph{display:inline-block;line-height:1}
 
 /* ---------- plates, tickets, buttons ---------- */
@@ -1350,7 +1350,7 @@ button.cc-tile{cursor:pointer}
       jobs.push(loadJsonTag('i18n-' + lang));
     }
     await Promise.all(jobs);
-    await import('./assets/app.0c5cef7d92.js');
+    await import('./assets/app.0ef3b2adf4.js');
   } catch (err) {
     console.error('[WebDemo boot error]', err);
     var sm = document.querySelector('#boot small');
